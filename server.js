@@ -312,7 +312,7 @@ app.post('/api/projects', requireAuth,  requireManager, async (req, res) => {
 });
 
 // PUT /api/projects/:id - Update project (TODO: Manager+ only)
-app.put('/api/projects/:id', requireAuth, async (req, res) => {
+app.put('/api/projects/:id', requireAuth, RequireManager, async (req, res) => {
     try {
         const { name, description, status } = req.body;
         
